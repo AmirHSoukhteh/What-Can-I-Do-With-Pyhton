@@ -43,6 +43,7 @@ while not end_of_game:
     elif lives==0:
         print(stages[0])
         print("Died! Sorry, better luck next time.\n")
+        print(f"The word was {chosen_word}")
         end_of_game=True
 
     
