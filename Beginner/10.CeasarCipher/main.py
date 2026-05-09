@@ -7,28 +7,18 @@ direction = input("Type 'encode' to encrypt, type 'decode' to decrypt:\n")
 text = input("Type your message:\n")
 shift = int(input("Type the shift number:\n"))
 
-def encrypt(plain_text, shift_amount):
-    cipher_text = ''
-    
-    for letter in plain_text:
+def ceasar(start_text, shift_amount, cipher_direction):
+    end_text = ''
+
+    if cipher_direction == "decode":
+        shift_amount *= -1
+
+    for letter in start_text:
         position = alphabet.index(letter)
         new_position = (position + shift_amount)%length_alphabet
-        cipher_text = cipher_text + alphabet[new_position]
-    
-    print(f"Your encoded message is {cipher_text}")
+        end_text = end_text + alphabet[new_position]
 
 
-def decrypt(cipher_text, shift_amount):
-    plain_text = ''
+    print(f"Here's the {cipher_direction}d message: {end_text}")
 
-    for letter in cipher_text:
-        position = alphabet.index(letter)
-        new_position = (position - shift_amount)%length_alphabet
-        plain_text = plain_text + alphabet[new_position]
-
-    print(f"Your decoded message is {plain_text}")
-
-if direction=="encode":
-    encrypt(plain_text=text, shift_amount=shift)
-elif direction == "decode":
-    decrypt(cipher_text=text, shift_amount=shift)
+ceasar(text, shift, direction)
