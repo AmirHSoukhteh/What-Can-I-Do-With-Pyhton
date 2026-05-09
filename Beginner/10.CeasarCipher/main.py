@@ -1,10 +1,13 @@
 import string
+from art import caesar_logo
+
+print(caesar_logo)
 
 alphabet = list(string.ascii_lowercase)
 length_alphabet = len(alphabet)
 
 direction = input("Type 'encode' to encrypt, type 'decode' to decrypt:\n")
-text = input("Type your message:\n")
+text = input("Type your message:\n").lower()
 shift = int(input("Type the shift number:\n"))
 
 def ceasar(start_text, shift_amount, cipher_direction):
@@ -13,10 +16,13 @@ def ceasar(start_text, shift_amount, cipher_direction):
     if cipher_direction == "decode":
         shift_amount *= -1
 
-    for letter in start_text:
-        position = alphabet.index(letter)
-        new_position = (position + shift_amount)%length_alphabet
-        end_text = end_text + alphabet[new_position]
+    for char in start_text:
+        if char in alphabet:
+            position = alphabet.index(char)
+            new_position = (position + shift_amount)%length_alphabet
+            end_text = end_text + alphabet[new_position]
+        else:
+            end_text += char
 
 
     print(f"Here's the {cipher_direction}d message: {end_text}")
