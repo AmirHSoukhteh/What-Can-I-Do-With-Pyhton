@@ -6,10 +6,6 @@ print(caesar_logo)
 alphabet = list(string.ascii_lowercase)
 length_alphabet = len(alphabet)
 
-direction = input("Type 'encode' to encrypt, type 'decode' to decrypt:\n")
-text = input("Type your message:\n").lower()
-shift = int(input("Type the shift number:\n"))
-
 def ceasar(start_text, shift_amount, cipher_direction):
     end_text = ''
 
@@ -27,4 +23,21 @@ def ceasar(start_text, shift_amount, cipher_direction):
 
     print(f"Here's the {cipher_direction}d message: {end_text}")
 
-ceasar(text, shift, direction)
+
+should_continue = True
+while should_continue:
+
+    direction = input("Type 'encode' to encrypt, type 'decode' to decrypt:\n")
+    text = input("Type your message:\n").lower()
+    shift = int(input("Type the shift number:\n"))
+
+    ceasar(text, shift, direction)
+
+    result = input("Type 'y' if you want to go again. Otherwise type anything.\n").lower()
+
+    if result == "y":
+        continue
+    else:
+        print("Good Bye!")
+        should_continue = False
+
