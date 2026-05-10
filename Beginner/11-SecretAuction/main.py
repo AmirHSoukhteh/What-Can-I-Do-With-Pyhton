@@ -1,19 +1,9 @@
 print("Welcome to the secret auction program.")
 
+from clear_terminal import clear_terminal
 
 bids = {}
 
-import os
-
-def clear_terminal():
-    """Clear the terminal screen"""
-    # For Windows
-    if os.name == 'nt':
-        os.system('cls')
-    # For Mac/Linux
-    else:
-        os.system('clear')
-    
 def winner(bidding_record):
 
     persons = list(bids.keys())
@@ -37,6 +27,7 @@ while not bidding_finished:
     bids[name]=price
 
     condition = input("Are There any other bids? Type y('YES') or n('NO'). \n")
+
     if condition=="y":
         clear_terminal()
     else:
