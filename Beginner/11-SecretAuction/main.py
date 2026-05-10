@@ -1,6 +1,9 @@
 print("Welcome to the secret auction program.")
 
 from clear_terminal import clear_terminal
+from art import logo
+
+print(logo)
 
 bids = {}
 
