@@ -24,3 +24,25 @@ MENU = {
     },
 }
 
+# Take user input
+user_input = input("​What would you like? (espresso/latte/cappuccino):​ ")
+
+# off function: when input is off code will execute
+
+
+# Report 
+
+
+# Check resource sufficient
+
+
+# Process coins
+
+
+# Check transaction successful?
+
+
+# Make Coffee.
+
+
+# 
