@@ -12,3 +12,8 @@ question_data = [
 {"text": "No piece of square dry paper can be folded in half more than 7 times.", "answer": "False"},
 {"text": "A few ounces of chocolate can to kill a small dog.", "answer": "True"}
 ]
+
+
+# for new questions we can use opentdb.com
+# but now I can't connect to free internet in Iran
+# I hope I can change and update question soon.
