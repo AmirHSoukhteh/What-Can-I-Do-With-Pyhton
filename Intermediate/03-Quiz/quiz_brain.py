@@ -21,7 +21,8 @@ class QuizBrain:
             self.score += 1
         else:
             print("That's wrong.")
-        print(f"The correct answer was {answer}")
 
+        print(f"The correct answer was {answer}")
         print(f"Your current score is: {self.score}/{self.question_number}\n")
+
 

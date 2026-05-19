@@ -14,3 +14,7 @@ for question in question_data:
 game = QuizBrain(question_bank)
 while game.still_has_questions():
     game.next_question()
+
+
+print("\n\nYou've completed the quiz.")
+print(f"Your final score is: {game.score}/{game.question_number}")
