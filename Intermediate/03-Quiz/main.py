@@ -12,4 +12,5 @@ for question in question_data:
 
 
 game = QuizBrain(question_bank)
-game.next_question()
+while game.still_has_questions():
+    game.next_question()
