@@ -1,5 +1,7 @@
 from turtle import Screen
 from snake import Snake
+from food import Food
+from scoreboard import ScoreBoard
 import time
 
 screen = Screen()
@@ -9,6 +11,8 @@ screen.bgcolor("black")
 screen.title("Snake Game")
 
 snake = Snake()
+food = Food()
+score_board = ScoreBoard()
 
 screen.listen()
 
@@ -23,6 +27,9 @@ while game_is_on:
     screen.update()
     time.sleep(0.1)
     snake.move()
+
+    if snake.head.distance(food)<15:
+        food.refresh()
 
 
 
