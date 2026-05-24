@@ -31,14 +31,21 @@ while game_is_on:
     screen.update()
     ball.move()
 
-    # Detect collision with Up wall
+    # Detect collision with Up and Down wall
     if ball.ycor() > 280 or ball.ycor() < -280 :
         ball.bounce_y()
 
     # Detect collision with paddle
-    if ball.xcor() > 320 and ball.distance(r_paddle) < 50 or ball.distance(l_paddle) and ball.xcor() < -320:
+    if ball.xcor() > 320 and ball.distance(r_paddle) < 50 or ball.distance(l_paddle) < 50 and ball.xcor() < -320:
         ball.bounce_x()
+  
+    # Detect R paddle miss
+    if ball.xcor() > 380:
+        ball.refresh()
 
+    # Detect L paddle miss
+    if ball.xcor() < -380:
+        ball.refresh()
 
     
 screen.exitonclick()
