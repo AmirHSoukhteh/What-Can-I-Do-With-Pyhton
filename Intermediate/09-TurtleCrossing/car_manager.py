@@ -12,8 +12,8 @@ class CarManager(Turtle):
         self.car_speed = STARTING_MOVE_DISTANCE
 
     def car_generator(self):
-        number = random.randint(1, 6)
-        if number == 6:
+        number = random.randint(1, 3)
+        if number == 3:
             new_car = Turtle()
             new_car.shape("square")
             new_car.penup()
