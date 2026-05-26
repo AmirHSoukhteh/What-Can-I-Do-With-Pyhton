@@ -8,12 +8,13 @@
         #Hint3: THis method will help you: https://www.w3schools.com/python/ref_string_strip.asp
 
 with open('./Input/Names/invited_names.txt', "r") as names:
-    names_list = names.read().split("\n")
+    names_list = names.readlines()
 
 with open('./Input/Letters/starting_letter.txt') as mail:
     content = mail.read()
 
 for name in names_list:
+    name = name.strip()
     new_content = content.replace("[name]", name)
     with open(f"./Output/ReadyToSend/{name}.txt", 'w') as mail:
         mail.write(new_content)
