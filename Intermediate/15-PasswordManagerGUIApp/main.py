@@ -1,7 +1,7 @@
 from tkinter import *
 from tkinter import messagebox
 from random import randint, choice, shuffle
-
+import json
 
 # ---------------------------- PASSWORD GENERATOR ------------------------------- #
 #Password Generator Project
@@ -26,17 +26,71 @@ def save():
   website = website_entry.get()
   email = email_entry.get()
   password = password_entry.get()
+  new_data = {
+    website: {
+        "email" : email,
+        "password" : password
+    }
+  }
 
   if len(website) == 0 or len(password) == 0:
       messagebox.showinfo(title="Oops", message="Please make sure you haven't left any fields empty.")
   else:
       is_ok = messagebox.askokcancel(title=website, message=f"These are the details entered: \nEmail: {email} "
-                                                    f"\nPassword: {password} \nIs it ok to save?")
+    f"\nPassword: {password}"
+    f" \nIs it ok to save?")
       if is_ok:
-          with open("data.txt", "a") as data_file:
-              data_file.write(f"{website} | {email} | {password}\n")
-              website_entry.delete(0, END)
-              password_entry.delete(0, END)
+        try:
+            #Read old data
+            with open("data.json", "r") as data_file:
+                data = json.load(data_file)
+        except FileNotFoundError:
+            with open("data.json", "w") as data_file:
+                json.dump(new_data, data_file, indent=4)
+        else:
+            # update old data
+            data.update(new_data)
+        
+            with open("data.json", "w") as data_file:
+                #saving updated data
+                json.dump(data, data_file, indent=4)
+        finally:
+            website_entry.delete(0, END)
+            password_entry.delete(0, END)
+
+# ---------------------------- Find Password ------------------------------- #
+def find_password():
+    website = website_entry.get()
+
+    try:
+        with open("data.json", "r") as data_file:
+            data = json.load(data_file)
+    except FileNotFoundError:
+        messagebox.showerror(title="Error", message="No Data File Found")
+    else:
+        if website in data:
+            email = data[website]['email']
+            password = data[website]['password']
+
+            # Create a custom Toplevel with selectable text
+            popup = Toplevel()
+            popup.title(website)
+            popup.geometry("400x150")
+            
+            # Make text selectable
+            text_widget = Text(popup, wrap="word", height=4, width=50)
+            text_widget.insert("1.0", f"Email: {email}\nPassword: {password}")
+            text_widget.config(state="disabled")  # Read-only but selectable
+            text_widget.pack(padx=20, pady=20, fill="both", expand=True)
+            
+            # Add close button
+            close_btn = Button(popup, text="Close", command=popup.destroy)
+            close_btn.pack(pady=(0, 20))
+            
+        else:
+            messagebox.showinfo(title="Error", message=f"No Details for {website} website")
+
+
 
 # ---------------------------- UI SETUP ------------------------------- #
 window = Tk()
@@ -60,13 +114,13 @@ password_label.grid(row=3, column=0)
 
 #Entry
 
-website_entry = Entry(width=35)
-website_entry.grid(row=1, column=1, columnspan=2)
+website_entry = Entry(width=21)
+website_entry.grid(row=1, column=1)
 website_entry.focus()
 
-email_entry = Entry(width=35)
+email_entry = Entry(width=40)
 email_entry.grid(row=2, column=1, columnspan=2)
-email_entry.insert(0, "angela@gmail.com")
+email_entry.insert(0, "asghar@gmail.com")
 
 password_entry = Entry(width=21)
 password_entry.grid(row=3, column=1)
@@ -77,6 +131,9 @@ generate_button.grid(row=3, column=2)
 
 add_button = Button(width=36, text="Add", command=save)
 add_button.grid(row=4, column=1, columnspan=2)
+
+search_button = Button(text="Search", width=15, command=find_password)
+search_button.grid(row=1, column=2)
 
 
 
