@@ -5,9 +5,17 @@ import arabic_reshaper
 from bidi.algorithm import get_display
 
 BACKGROUND_COLOR = "#B1DDC6"
+current_card = {}
+to_learn = {}
 
-data = pd.read_csv("data/English_words.csv", encoding="utf-8")
-to_learn = data.to_dict(orient="records")
+try:
+    data = pd.read_csv("data/words_to_learn.csv", encoding="utf-8")
+except FileNotFoundError:
+    original_data = pd.read_csv("data/English_words.csv", encoding="utf-8")
+    to_learn = original_data.to_dict(orient="records")
+else:    
+    to_learn = data.to_dict(orient="records")
+
 current_card = {}
 
 def fix_persian(text):
@@ -31,6 +39,12 @@ def flip_card():
     canvas.itemconfig(card_word, text=fix_persian(current_card["Fa"]), fill="white")
     canvas.itemconfig(card_background, image = card_back_image)
 
+def is_known():
+    to_learn.remove(current_card)
+    data = pd.DataFrame(to_learn)
+    data.to_csv("data/words_to_learn.csv", index=False)
+
+    next_card()
 
 window = Tk()
 window.title("Flashy")
@@ -53,7 +67,7 @@ check_image = PhotoImage(file="images/right.png")
 unknown_button = Button(image=cross_image, highlightthickness=0, command=next_card)
 unknown_button.grid(row=1, column=0)
 
-known_button = Button(image=check_image, highlightthickness=0, command=next_card)
+known_button = Button(image=check_image, highlightthickness=0, command=is_known)
 known_button.grid(row=1, column=1)
 
 
