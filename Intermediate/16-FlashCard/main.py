@@ -1,6 +1,8 @@
 from tkinter import *
 import pandas as pd
 import random
+import arabic_reshaper
+from bidi.algorithm import get_display
 
 BACKGROUND_COLOR = "#B1DDC6"
 
@@ -8,15 +10,25 @@ data = pd.read_csv("data/English_words.csv", encoding="utf-8")
 to_learn = data.to_dict(orient="records")
 current_card = {}
 
+def fix_persian(text):
+    """Properly shape and display Persian text"""
+    reshaped_text = arabic_reshaper.reshape(text)
+    bidi_text = get_display(reshaped_text)
+    return bidi_text
+
 def next_card():
-    global current_card
+    global current_card, flip_timer
+    window.after_cancel(flip_timer)
     current_card = random.choice(to_learn)
-    canvas.itemconfig(card_title, text="English")
-    canvas.itemconfig(card_word, text=current_card["En"])
+    canvas.itemconfig(card_title, text="English", fill="black")
+    canvas.itemconfig(card_word, text=current_card["En"], fill="black")
+    canvas.itemconfig(card_background, image=card_front_image)
+    flip_timer = window.after(3000, func=flip_card)
+
 
 def flip_card():
-    canvas.itemconfig(card_title, text="Farsi")
-    canvas.itemconfig(card_word, text=current_card["Fa"])
+    canvas.itemconfig(card_title, text="Farsi", fill="white")
+    canvas.itemconfig(card_word, text=fix_persian(current_card["Fa"]), fill="white")
     canvas.itemconfig(card_background, image = card_back_image)
 
 
@@ -24,7 +36,7 @@ window = Tk()
 window.title("Flashy")
 window.config(padx=50, pady=50, bg=BACKGROUND_COLOR)
 
-window.after(3000, func=flip_card)
+flip_timer = window.after(3000, func=flip_card)
 
 canvas = Canvas(width=800, height=526, bg=BACKGROUND_COLOR, highlightthickness=0)
 
