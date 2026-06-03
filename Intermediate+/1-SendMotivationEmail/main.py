@@ -25,6 +25,8 @@ if weekday==0:
         msg = "Subject:Hello\n\nThis is the body of my email" 
         )
 
+        motivation
+
 
 
 
