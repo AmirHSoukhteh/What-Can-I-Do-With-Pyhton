@@ -40,7 +40,7 @@ def calculator():
 
         print(f"{num1} {operation_symbole} {num2} = {answer}")
 
-        x = input(f"Type 'y' to continue calculation with {answer}, or type 's' to start new claculaton, and for exit type 'n': ")
+        x = input(f"Type 'y' to continue calculation with {answer},\n or type 's' to start new claculaton,\n and for exit type 'n': ")
         if x == "y":
             num1 = answer
         elif x == "s":
