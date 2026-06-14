@@ -1,7 +1,7 @@
-# What-Can-I-Do-With-Pyhton
-You can find here pyhton project in three level of Begginer, Intermediate and Advanced
+# What-Can-I-Do-With-Python
+You can find here python project in three level of Beginner, Intermediate and Advanced
 
-**Make sure for see more detailes, change the branch to level you wish.**
+**Make sure for see more details, change the branch to level you wish.**
 
 
 ### Beginner:
@@ -16,7 +16,7 @@ You can find here pyhton project in three level of Begginer, Intermediate and Ad
 7. Fizz Buzz
 8. Password Generator
 9. Hangman
-10. Ceasar Cipher
+10. Caesar Cipher
 11. Secret Auction
 12. Calculator
 13. BlackJack
