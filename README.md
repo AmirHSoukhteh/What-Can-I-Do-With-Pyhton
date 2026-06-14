@@ -1,9 +1,6 @@
 # What-Can-I-Do-With-Python
 You can find here python project in three level of Beginner, Intermediate and Advanced
 
-**Make sure for see more details, change the branch to level you wish.**
-
-
 ### Beginner:
 + We don't need any library for these simple but exciting project.
 
@@ -199,7 +196,7 @@ You can find here python project in three level of Beginner, Intermediate and Ad
 4. Send Email When SSI was in Town
 
 
-
+![We Are Working on this page](images/UpdatingPage.jpeg)
 
 
 
@@ -207,7 +204,7 @@ You can find here python project in three level of Beginner, Intermediate and Ad
 
 <style>
   p {
-    color: blue;
+    color: #07949C;
     text-align: center;
   }
   
