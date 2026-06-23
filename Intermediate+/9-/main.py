@@ -17,29 +17,30 @@ options.binary_location = FIREFOX_PATH
 service = Service(executable_path=WEB_DRIVER_PATH)
 driver = webdriver.Firefox(service=service, options=options)
 
+def speed_test():
 
-driver.get("https://www.speedtest.net/")
+    driver.get("https://www.speedtest.net/")
 
-start = driver.find_element(By.XPATH, "/html/body/div[3]/div[1]/div[4]/div/div/div/div[2]/div[2]/div/div[2]/a/span[4]")
-start.click()
-time.sleep(120)
+    start = driver.find_element(By.XPATH, "/html/body/div[3]/div[1]/div[4]/div/div/div/div[2]/div[2]/div/div[2]/a/span[4]")
+    start.click()
+    time.sleep(120)
 
-operator = driver.find_element(By.CSS_SELECTOR, '.js-data-sponsor')
-operator_name = operator.text
+    operator = driver.find_element(By.CSS_SELECTOR, '.js-data-sponsor')
+    operator_name = operator.text
 
-city = driver.find_element(By.CSS_SELECTOR, '.js-sponsor-name')
-city_name = city.text
+    city = driver.find_element(By.CSS_SELECTOR, '.js-sponsor-name')
+    city_name = city.text
 
-download = driver.find_element(By.XPATH, '/html/body/div[3]/div[1]/div[4]/div/div/div/div[2]/div[2]/div/div[4]/div/div[3]/div/div/div[2]/div[1]/div[1]/div/div[2]/span')
-download_speed = download.text
+    download = driver.find_element(By.XPATH, '/html/body/div[3]/div[1]/div[4]/div/div/div/div[2]/div[2]/div/div[4]/div/div[3]/div/div/div[2]/div[1]/div[1]/div/div[2]/span')
+    download_speed = download.text
 
-upload = driver.find_element(By.XPATH, '/html/body/div[3]/div[1]/div[4]/div/div/div/div[2]/div[2]/div/div[4]/div/div[3]/div/div/div[2]/div[1]/div[2]/div/div[2]/span')
-upload_speed = upload.text
+    upload = driver.find_element(By.XPATH, '/html/body/div[3]/div[1]/div[4]/div/div/div/div[2]/div[2]/div/div[4]/div/div[3]/div/div/div[2]/div[1]/div[2]/div/div[2]/span')
+    upload_speed = upload.text
 
 
-message = f"Hello, in {city_name}, \n \t Download Speed is : {download_speed} Mbps \n \t Upload Speed is : {upload_speed} Mbps"
+    message = f"Hello, in {city_name}, {operator_name} has \n \t Download Speed is : {download_speed} Mbps \n \t Upload Speed is : {upload_speed} Mbps"
 
-print(message)
+    return message
 
-input()
+print(speed_test())
 driver.quit()
